@@ -81,10 +81,10 @@ testWidgets('tapping add increments the counter', (
 
 ## Integration testing — where tests can run
 
-- On a phone or emulator, run your integration test with `flutter test` and pass the device with `-d`.
-- In a web browser, Flutter uses `flutter drive` with ChromeDriver to click through the app automatically.
-- You can also run tests on real remote phones in the cloud using [Firebase Test Lab](https://docs.flutter.dev/testing/integration-tests#test-in-firebase-test-lab-android).
-- Integration tests do not measure code coverage, so keep tracking coverage with your unit and widget tests.
+- On a real phone or emulator, run `flutter test integration_test/app_test.dart -d <device-id>`; Flutter installs the app, plays through your taps live on screen, and reports pass or fail.
+- In a web browser, `flutter test` cannot control Chrome directly, so Flutter uses `flutter drive` with ChromeDriver (a small helper tool that opens Chrome and clicks through your app automatically).
+- If you do not have multiple physical phones to test on, [Firebase Test Lab](https://docs.flutter.dev/testing/integration-tests#test-in-firebase-test-lab-android) runs your tests on real Android and iOS devices in the cloud.
+- Integration tests check full user journeys rather than line-by-line code coverage, so keep running `flutter test --coverage` on your unit and widget tests to track coverage.
 
 ---
 
